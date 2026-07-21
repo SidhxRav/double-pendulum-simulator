@@ -2,16 +2,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
 
-#initialise graph
-fig, ax = plt.subplots(figsize=(6,6))
-ax.set_xlim(-3, 3)
-ax.set_ylim(-3, 3)
-ax.set_aspect('equal')
-line, = ax.plot([], [], 'o-', lw=2)
-trail_x = []
-trail_y = []
-trail, = ax.plot([], [], '-', color='orange', lw=0.5, alpha=0.5)
-
 #Set up inputs
 gravity = input("What planet?")
 gravties = {
@@ -32,6 +22,17 @@ thetadot2 = 0
 dt = 0.001
 #energy list to calculate percentage error
 energies = []
+
+#initialise graph
+fig, ax = plt.subplots(figsize=(6,6))
+ax.set_xlim(-3, 3)
+ax.set_ylim(-3, 3)
+ax.set_aspect('equal')
+line, = ax.plot([], [], 'o-', lw=2)
+trail_x = []
+trail_y = []
+trail, = ax.plot([], [], '-', color='orange', lw=0.5, alpha=0.5)
+
 state = np.array([theta1,theta2,thetadot1,thetadot2])
 thetainitial1 = theta1
 thetaintial2 = theta2
