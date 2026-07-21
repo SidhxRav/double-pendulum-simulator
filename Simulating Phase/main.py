@@ -127,6 +127,10 @@ def on_close(event):
         print(f"Initial Angle 1: {thetainitial1:.2f}")
         print(f"Initial Angle 2: {thetaintial2:.2f}")
         print(f"Playback Speed: x{steps_per_frame/30}")
+        print('m1:',m1)
+        print('m2:',m2)
+        print('r1:',r1)
+        print('r2:',r2)
 
 fig.canvas.mpl_connect('close_event', on_close)
 ani = animation.FuncAnimation(fig, update, interval=10, blit=True)
