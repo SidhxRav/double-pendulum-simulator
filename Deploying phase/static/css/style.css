@@ -1,0 +1,158 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    color: #111;
+}
+
+/* ============ APP LAYOUT ============ */
+
+.app {
+    display: flex;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ============ SIDEBAR ============ */
+
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: #f5f5f5;
+    border-right: 1px solid #ddd;
+    transition: width 0.35s cubic-bezier(.4,0,.2,1);
+    overflow: hidden;
+}
+
+.app.collapsed .sidebar {
+    width: 0;
+}
+
+.sidebar-inner {
+    width: 220px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+}
+
+.sidebar-inner label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #555;
+    margin-top: 8px;
+}
+
+.sidebar-inner label:first-child {
+    margin-top: 0;
+}
+
+.sidebar-inner input,
+.sidebar-inner select {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    color: #111;
+}
+
+.sidebar-inner input:focus,
+.sidebar-inner select:focus {
+    outline: none;
+    border-color: #111;
+}
+
+.sidebar-inner button {
+    margin-top: 16px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.sidebar-inner button:hover {
+    background: #333;
+}
+
+/* ============ EDGE TOGGLE BUTTON ============ */
+
+.edge-zone {
+    position: absolute;
+    left: 220px;
+    top: 0;
+    width: 20px;
+    height: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 30;
+    padding: 0;
+    transition: left 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+.app.collapsed .edge-zone {
+    left: 0;
+}
+
+.chevron-svg {
+    position: absolute;
+    top: 50%;
+    left: 2px;
+    transform: translateY(-50%) rotate(0deg);
+    opacity: 0;
+    transition: opacity 0.2s ease,
+                transform 0.35s cubic-bezier(.4,0,.2,1);
+    pointer-events: none;
+}
+
+.edge-zone:hover .chevron-svg {
+    opacity: 1;
+}
+
+.sidebar:hover ~ .edge-zone .chevron-svg {
+    opacity: 1;
+}
+
+.app.collapsed .chevron-svg {
+    opacity: 1;
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.edge-zone:active .chevron-svg {
+    transform: translateY(calc(-50% + 2px)) rotate(0deg);
+}
+
+.app.collapsed .edge-zone:active .chevron-svg {
+    transform: translateY(calc(-50% + 2px)) rotate(180deg);
+}
+
+/* ============ MAIN CONTENT ============ */
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fafafa;
+    min-width: 0;
+}
+
+#pendulumCanvas {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+}
