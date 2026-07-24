@@ -8,25 +8,26 @@ gravties = {
     "Earth" : 9.8
 }
 g = gravties.get(gravity, 9.8)
-m1 = int(input("Mass1 in kg?"))
-m2 = int(input("Mass2 in kg?"))
-r1 = int(input("Rope1 length in m?"))
-r2 = int(input("Rope2 length in m?"))
-theta1 = (int(input("Starting angle1 in degrees?")))*(np.pi/180)
-theta2 = (int(input("Starting angle2 in degrees?")))*(np.pi/180)
+m1 = float(input("Mass1 in kg?"))
+m2 = float(input("Mass2 in kg?"))
+r1 = float(input("Rope1 length in m?"))
+r2 = float(input("Rope2 length in m?"))
+theta1 = (float(input("Starting angle1 in degrees?")))*(np.pi/180)
+theta2 = (float(input("Starting angle2 in degrees?")))*(np.pi/180)
 #user chooses how fast animation plays
-steps_per_frame = (int(input("Playback speed?"))) * 30
+steps_per_frame = (int(input("Playback speed?"))) * 300
 #This just means it starts at rest (no initial velocity)
 thetadot1 = 0
 thetadot2 = 0
-dt = 0.001
+dt = 0.0001
 #energy list to calculate percentage error
 energies = []
-
+maxlim = r1+r2+(0.1*(r1+r2))
+minlim = -maxlim
 #initialise graph
 fig, ax = plt.subplots(figsize=(6,6))
-ax.set_xlim(-3, 3)
-ax.set_ylim(-3, 3)
+ax.set_xlim(minlim, maxlim)
+ax.set_ylim(minlim, maxlim)
 ax.set_aspect('equal')
 line, = ax.plot([], [], 'o-', lw=2)
 trail_x = []
@@ -83,6 +84,12 @@ def Runge_Kutta_4 (state,dt):
 def update(frame):
     global theta1, theta2, thetadot1, thetadot2,state
 
+    #Calculates every frame and then after this function is passed, only the nth frame will be played
+    #This makes sure the calculation has less error (at dt is still kept high) and the speed is faster
+    for i in range(steps_per_frame):
+        state = Runge_Kutta_4(state,dt)
+    theta1,theta2,thetadot1,thetadot2 = state
+
     #Calculate for the x and why values of the masses
     x1 = r1*np.sin(theta1)
     y1 = -r1*np.cos(theta1)
@@ -99,11 +106,6 @@ def update(frame):
 
     trail.set_data(trail_x, trail_y)
 
-    #Calculates every frame and then after this function is passed, only the nth frame will be played
-    #This makes sure the calculation has less error (at dt is still kept high) and the speed is faster
-    for i in range(steps_per_frame):
-        state = Runge_Kutta_4(state,dt)
-    theta1,theta2,thetadot1,thetadot2 = state
     # Ensure that energies is constant
     total_energy = Calculate_energy(g,m1,m2,r1,r2,theta1,theta2,thetadot1,thetadot2 )
     print(total_energy)
@@ -126,7 +128,7 @@ def on_close(event):
         print(f"Samples collected: {len(energies)}")
         print(f"Initial Angle 1: {thetainitial1:.2f}")
         print(f"Initial Angle 2: {thetaintial2:.2f}")
-        print(f"Playback Speed: x{steps_per_frame/30}")
+        print(f"Playback Speed: x{steps_per_frame/300}")
         print('m1:',m1)
         print('m2:',m2)
         print('r1:',r1)
