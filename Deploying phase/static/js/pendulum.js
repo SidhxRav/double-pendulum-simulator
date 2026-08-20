@@ -1,3 +1,10 @@
+// intialise socket io connection for python backend
+const socket = io();
+
+socket.on('connect',function() {
+    console.log('Connected to python flask over socketio ')
+})
+
 // Activate cool sidebar ;)
 document.getElementById('sidebarbtn').addEventListener('click', function() {
     document.getElementById('app').classList.toggle('collapsed')
@@ -20,5 +27,6 @@ document.getElementById("Calculate").addEventListener('click',function(){
     };
 
     console.log('Sending to python', dpData); // checking if its working so far
-
+    //send data to python using socket connection
+    socket.emit('startsim', dpData);
 });
