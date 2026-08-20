@@ -14,7 +14,7 @@ function lazy(id) {
 };
 
 // Calculate button and gain variable data note, this method does not allow for instant change in the pendulum (no live changing that you may want to see with a slider, however this is for when slider is not active)
-document.getElementById("Calculate").addEventListener('click',function(){
+document.getElementById("calculate").addEventListener('click',function(){
     const dpData = { // dp stands for double pendulum :D
         gravity: lazy('planet'),
         m1: lazy('m1'),
