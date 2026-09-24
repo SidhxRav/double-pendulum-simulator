@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Double Pendulum</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="sidebar">
+            <div class="sidebar-inner">
+                <label for="planet">Celestial Bodies</label>
+                <div class="input-wrap">
+                    <select id="planet">
+                        <option value="9.8">Earth</option>
+                        <option value="1.62">Moon</option>
+                        <option value="3.72">Mars</option>
+                        <option value="24.79">Jupiter</option>
+                        <option value="10.44">Saturn</option>
+                        <option value="8.87">Venus</option>
+                        <option value="164141703362">Gaia BH 1 Black Hole</option>
+                    </select>
+                </div>
+
+                <label for="m1">Mass 1 (kg)</label>
+                <div class="input-wrap">
+                    <input type="number" id="m1" value="1" min="0.1" step="0.1">
+                </div>
+
+                <label for="m2">Mass 2 (kg)</label>
+                <div class="input-wrap">
+                    <input type="number" id="m2" value="1" min="0.1" step="0.1">
+                </div>
+
+                <label for="r1">Length 1 (m)</label>
+                <div class="input-wrap">
+                    <input type="number" id="r1" value="1" min="0.1" step="0.1">
+                </div>
+
+                <label for="r2">Length 2 (m)</label>
+                <div class="input-wrap">
+                    <input type="number" id="r2" value="1" min="0.1" step="0.1">
+                </div>
+
+                <label for="theta1">Angle 1 (°)</label>
+                <div class="input-wrap">
+                    <input type="number" id="theta1" value="90" min="0.1" step="0.1">
+                </div>
+
+                <label for="theta2">Angle 2 (°)</label>
+                <div class="input-wrap">
+                    <input type="number" id="theta2" value="90" min="0.1" step="0.1">
+                </div>
+
+                <button id="calculate">Play</button>
+            </div>
+        </div>
+                <button class="edge-zone" id="sidebarbtn" aria-label="Toggle sidebar">
+            <svg class="chevron-svg" width="16" height="28" viewBox="0 0 16 28" fill="none">
+                <polyline points="10,6 4,14 10,22" stroke="#666" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+
+        <div class="main">
+            <canvas id="Canvas"></canvas>
+        </div>
+
+    </div>    
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='js/pendulum.js') }}"></script>
+</body>
+</html>
